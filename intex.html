@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Acessível - Controle de Fonte</title>
+  <style>
+    body {
+      font-size: 16px; /* Tamanho base */
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    button {
+      font-size: 16px;
+      padding: 8px 12px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Site com Controle de Tamanho da Fonte</h1>
+  <p>
+    Este é um exemplo de site que permite aumentar e diminuir o tamanho da fonte para facilitar a leitura.
+  </p>
+
+  <div>
+    <button onclick="aumentarFonte()">Aumentar Fonte</button>
+    <button onclick="diminuirFonte()">Diminuir Fonte</button>
+    <button onclick="resetarFonte()">Resetar Fonte</button>
+  </div>
+
+  <script>
+    const corpo = document.body;
+    let tamanhoFonte = 16; // valor inicial em px
+
+    function aumentarFonte() {
+      tamanhoFonte += 2;
+      corpo.style.fontSize = tamanhoFonte + 'px';
+    }
+
+    function diminuirFonte() {
+      if (tamanhoFonte > 8) { // limite mínimo para legibilidade
+        tamanhoFonte -= 2;
+        corpo.style.fontSize = tamanhoFonte + 'px';
+      }
+    }
+
+    function resetarFonte() {
+      tamanhoFonte = 16;
+      corpo.style.fontSize = tamanhoFonte + 'px';
+    }
+  </script>
+</body>
+</html>
